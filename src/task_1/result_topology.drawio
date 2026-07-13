@@ -1,0 +1,106 @@
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- Internet -->
+    <mxCell id="100" value="Internet" style="shape=cloud;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="720" y="40" width="160" height="80" as="geometry" />
+    </mxCell>
+
+    <!-- Router -->
+    <mxCell id="101" value="Маршрутизатор" style="shape=mxgraph.cisco.routers.router;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;" vertex="1" parent="1">
+      <mxGeometry x="770" y="190" width="60" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="100" target="101" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- VPN Server -->
+    <mxCell id="102" value="VPN-сервер" style="shape=mxgraph.cisco.servers.standard_server;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;" vertex="1" parent="1">
+      <mxGeometry x="600" y="190" width="50" height="65" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="101" target="102" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- DATA CENTER -->
+    <mxCell id="dc_bg" value="Дата-центр" style="swimlane;startSize=30;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="520" y="330" width="680" height="320" as="geometry" />
+    </mxCell>
+
+    <mxCell id="103" value="Коммутатор L2&#xa;(ДЦ 1)" style="shape=mxgraph.cisco.switches.layer_2_switch;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;" vertex="1" parent="dc_bg">
+      <mxGeometry x="100" y="60" width="70" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="104" value="Коммутатор L2&#xa;(ДЦ 2)" style="shape=mxgraph.cisco.switches.layer_2_switch;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;" vertex="1" parent="dc_bg">
+      <mxGeometry x="460" y="60" width="70" height="50" as="geometry" />
+    </mxCell>
+
+    <mxCell id="105" value="Web-сервер" style="shape=mxgraph.cisco.servers.www_server;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;" vertex="1" parent="dc_bg">
+      <mxGeometry x="30" y="190" width="50" height="65" as="geometry" />
+    </mxCell>
+    <mxCell id="106" value="DB-сервер" style="shape=mxgraph.cisco.servers.standard_server;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;" vertex="1" parent="dc_bg">
+      <mxGeometry x="140" y="190" width="50" height="65" as="geometry" />
+    </mxCell>
+    <mxCell id="107" value="Email-сервер" style="shape=mxgraph.cisco.servers.standard_server;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;" vertex="1" parent="dc_bg">
+      <mxGeometry x="370" y="190" width="50" height="65" as="geometry" />
+    </mxCell>
+    <mxCell id="108" value="DNS-сервер" style="shape=mxgraph.cisco.servers.standard_server;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;" vertex="1" parent="dc_bg">
+      <mxGeometry x="460" y="190" width="50" height="65" as="geometry" />
+    </mxCell>
+    <mxCell id="109" value="NAS&#xa;(ДЦ)" style="shape=mxgraph.cisco.storage.raid;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;" vertex="1" parent="dc_bg">
+      <mxGeometry x="570" y="190" width="50" height="65" as="geometry" />
+    </mxCell>
+
+    <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="103" target="105" parent="dc_bg"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="103" target="106" parent="dc_bg"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="104" target="107" parent="dc_bg"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="104" target="108" parent="dc_bg"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="104" target="109" parent="dc_bg"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+    <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="101" target="103" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e21" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="101" target="104" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+    <!-- OFFICE -->
+    <mxCell id="off_bg" value="Офис" style="swimlane;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="80" y="330" width="580" height="320" as="geometry" />
+    </mxCell>
+
+    <mxCell id="110" value="Коммутатор L2&#xa;(Офис 1)" style="shape=mxgraph.cisco.switches.layer_2_switch;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#6d8764;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;" vertex="1" parent="off_bg">
+      <mxGeometry x="100" y="60" width="70" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="111" value="Коммутатор L2&#xa;(Офис 2)" style="shape=mxgraph.cisco.switches.layer_2_switch;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#6d8764;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;" vertex="1" parent="off_bg">
+      <mxGeometry x="390" y="60" width="70" height="50" as="geometry" />
+    </mxCell>
+
+    <mxCell id="112" value="ПК 1" style="shape=mxgraph.cisco.computers_and_peripherals.pc;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#6d8764;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;" vertex="1" parent="off_bg">
+      <mxGeometry x="20" y="190" width="50" height="65" as="geometry" />
+    </mxCell>
+    <mxCell id="113" value="ПК 2" style="shape=mxgraph.cisco.computers_and_peripherals.pc;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#6d8764;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;" vertex="1" parent="off_bg">
+      <mxGeometry x="100" y="190" width="50" height="65" as="geometry" />
+    </mxCell>
+    <mxCell id="114" value="ПК 3" style="shape=mxgraph.cisco.computers_and_peripherals.pc;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#6d8764;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;" vertex="1" parent="off_bg">
+      <mxGeometry x="180" y="190" width="50" height="65" as="geometry" />
+    </mxCell>
+    <mxCell id="117" value="NAS&#xa;(Офис)" style="shape=mxgraph.cisco.storage.raid;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#6d8764;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;" vertex="1" parent="off_bg">
+      <mxGeometry x="260" y="190" width="50" height="65" as="geometry" />
+    </mxCell>
+    <mxCell id="115" value="Access Point" style="shape=mxgraph.cisco.wireless.access_point;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#6d8764;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;" vertex="1" parent="off_bg">
+      <mxGeometry x="380" y="190" width="50" height="65" as="geometry" />
+    </mxCell>
+    <mxCell id="116" value="МФУ" style="shape=mxgraph.cisco.computers_and_peripherals.printer;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#6d8764;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;" vertex="1" parent="off_bg">
+      <mxGeometry x="470" y="190" width="50" height="65" as="geometry" />
+    </mxCell>
+
+    <mxCell id="e30" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="110" target="112" parent="off_bg"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e31" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="110" target="113" parent="off_bg"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e32" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="110" target="114" parent="off_bg"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e33" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="110" target="117" parent="off_bg"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e34" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="111" target="115" parent="off_bg"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e35" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="111" target="116" parent="off_bg"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+    <mxCell id="e40" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="101" target="110" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e41" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="101" target="111" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+  </root>
+</mxGraphModel>

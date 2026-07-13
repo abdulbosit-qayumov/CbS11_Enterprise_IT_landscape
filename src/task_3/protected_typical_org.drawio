@@ -1,0 +1,135 @@
+<mxfile host="app.diagrams.net" version="26.0.11">
+  <diagram name="Страница — 1" id="protected-org">
+    <mxGraphModel dx="2107" dy="1662" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bg1" value="" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-432" y="-535" width="1274" height="918" as="geometry" />
+        </mxCell>
+        <mxCell id="bg2" value="" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=#F2F2F2;" vertex="1" parent="1">
+          <mxGeometry x="-421" y="28" width="1142" height="298.5" as="geometry" />
+        </mxCell>
+        <mxCell id="internet" value="" style="image;aspect=fixed;html=1;image=img/lib/active_directory/internet_cloud.svg;" vertex="1" parent="1">
+          <mxGeometry x="-646" y="-422" width="128.57" height="81" as="geometry" />
+        </mxCell>
+        <mxCell id="eIntFW" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="internet" target="fw1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- FIREWALL -->
+        <mxCell id="fw1" value="Cisco ASA 5506-X&#xa;(Firewall)" style="image;html=1;image=img/lib/clip_art/networking/Firewall_128x128.png" vertex="1" parent="1">
+          <mxGeometry x="-530" y="-421" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="eFWRouter" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#d80000;strokeWidth=2;" edge="1" source="fw1" target="router" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="router" value="Cisco ISR 4321" style="image;html=1;image=img/lib/clip_art/networking/Router_128x128.png" vertex="1" parent="1">
+          <mxGeometry x="-380" y="-421" width="80" height="80" as="geometry" />
+        </mxCell>
+        <!-- VPN -->
+        <mxCell id="vpn" value="VPN Server&#xa;(OpenVPN)" style="image;html=1;image=img/lib/clip_art/computers/Server_128x128.png" vertex="1" parent="1">
+          <mxGeometry x="-530" y="-300" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="eRouterVPN" style="edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 8;strokeColor=#0000FF;strokeWidth=2;" edge="1" source="router" target="vpn" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- IDS/IPS -->
+        <mxCell id="ids" value="IDS/IPS&#xa;(Snort)" style="image;html=1;image=img/lib/clip_art/computers/Server_128x128.png" vertex="1" parent="1">
+          <mxGeometry x="-530" y="-170" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="eRouterIDS" style="edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=8 8;strokeColor=#FF6600;strokeWidth=2;" edge="1" source="router" target="ids" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- SW core office -->
+        <mxCell id="sw_off" value="Cisco Catalyst 9300-24P" style="image;html=1;image=img/lib/clip_art/networking/Switch_128x128.png" vertex="1" parent="1">
+          <mxGeometry x="21" y="-152" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="eRSWoff" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="router" target="sw_off" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- SW core server -->
+        <mxCell id="sw_srv" value="Cisco Catalyst 9300-24P" style="image;html=1;image=img/lib/clip_art/networking/Switch_128x128.png" vertex="1" parent="1">
+          <mxGeometry x="429" y="-501" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="eRSWsrv" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="router" target="sw_srv" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="-340" y="-381" /><mxPoint x="469" y="-381" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- Servers -->
+        <mxCell id="dc" value="WS 2022 Domain Controller" style="image;html=1;image=img/lib/clip_art/computers/Server_128x128.png" vertex="1" parent="1">
+          <mxGeometry x="429" y="-211" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="exchange" value="MS Exchange 2022" style="image;html=1;image=img/lib/clip_art/computers/Server_128x128.png" vertex="1" parent="1">
+          <mxGeometry x="261" y="-349" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="backup" value="Backup Server" style="image;html=1;image=img/lib/clip_art/computers/Server_128x128.png" vertex="1" parent="1">
+          <mxGeometry x="429" y="-349" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="gitlab" value="GitLab" style="image;html=1;image=img/lib/clip_art/computers/Server_128x128.png" vertex="1" parent="1">
+          <mxGeometry x="597" y="-349" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="eSWsrvDC" edge="1" source="sw_srv" target="dc" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eSWsrvEX" edge="1" source="sw_srv" target="exchange" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eSWsrvBK" edge="1" source="sw_srv" target="backup" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eSWsrvGL" edge="1" source="sw_srv" target="gitlab" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <!-- Office switches -->
+        <mxCell id="sw_fin" value="Cisco Catalyst 2960X-24TS-L" style="image;html=1;image=img/lib/clip_art/networking/Switch_128x128.png" vertex="1" parent="1">
+          <mxGeometry x="-292" y="35" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_ceo" value="Cisco Catalyst 2960X-24TS-L" style="image;html=1;image=img/lib/clip_art/networking/Switch_128x128.png" vertex="1" parent="1">
+          <mxGeometry x="57" y="40" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_dev" value="Cisco Catalyst 2960X-24TS-L" style="image;html=1;image=img/lib/clip_art/networking/Switch_128x128.png" vertex="1" parent="1">
+          <mxGeometry x="450" y="38" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_adm" value="Cisco Catalyst 2960X-24TS-L" style="image;html=1;image=img/lib/clip_art/networking/Switch_128x128.png" vertex="1" parent="1">
+          <mxGeometry x="175" y="-152" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="eSWoffFin" edge="1" source="sw_off" target="sw_fin" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="62" y="12" /><mxPoint x="-252" y="12" /></Array></mxGeometry></mxCell>
+        <mxCell id="eSWoffCeo" edge="1" source="sw_off" target="sw_ceo" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="62" y="12" /><mxPoint x="97" y="12" /></Array></mxGeometry></mxCell>
+        <mxCell id="eSWoffDev" edge="1" source="sw_off" target="sw_dev" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="62" y="12" /><mxPoint x="490" y="12" /></Array></mxGeometry></mxCell>
+        <mxCell id="eSWoffAdm" edge="1" source="sw_off" target="sw_adm" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <!-- Workstations -->
+        <mxCell id="arm_buh" value="АРМ бухгалтера&#xa;COMANY\A.Sidorova&#xa;192.168.4.4/24" style="image;html=1;image=img/lib/allied_telesis/computer_and_terminals/Personal_Computer.svg;" vertex="1" parent="1">
+          <mxGeometry x="-382" y="172" width="56" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="arm_fin" value="АРМ фин. директора&#xa;COMANY\K.Smirnov&#xa;192.168.4.5/24" style="image;html=1;image=img/lib/allied_telesis/computer_and_terminals/Personal_Computer.svg;" vertex="1" parent="1">
+          <mxGeometry x="-205" y="172" width="56" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="arm_ceo" value="АРМ генерального&#xa;COMANY\M.Gribov&#xa;192.168.4.2/24" style="image;html=1;image=img/lib/allied_telesis/computer_and_terminals/Personal_Computer.svg;" vertex="1" parent="1">
+          <mxGeometry x="68" y="172" width="56" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="arm_dev1" value="АРМ разработчика&#xa;COMPANY\O.Krivov&#xa;192.168.4.3/24" style="image;html=1;image=img/lib/allied_telesis/computer_and_terminals/Personal_Computer.svg;" vertex="1" parent="1">
+          <mxGeometry x="366" y="172" width="56" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="arm_dev2" value="АРМ разработчика&#xa;COMPANY\A.Alekseev&#xa;192.168.4.6/24" style="image;html=1;image=img/lib/allied_telesis/computer_and_terminals/Personal_Computer.svg;" vertex="1" parent="1">
+          <mxGeometry x="565" y="172" width="56" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="arm_adm" value="АРМ сисадмина&#xa;COMPANY\A.Antonov&#xa;192.168.2.3/24" style="image;html=1;image=img/lib/allied_telesis/computer_and_terminals/Personal_Computer.svg;" vertex="1" parent="1">
+          <mxGeometry x="440" y="-101" width="56" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="eSWfinBuh" edge="1" source="sw_fin" target="arm_buh" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eSWfinFin" edge="1" source="sw_fin" target="arm_fin" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eSWceoCeo" edge="1" source="sw_ceo" target="arm_ceo" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eSWdevDev1" edge="1" source="sw_dev" target="arm_dev1" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eSWdevDev2" edge="1" source="sw_dev" target="arm_dev2" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eSWadmAdm" edge="1" source="sw_adm" target="arm_adm" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="266" y="-47" /></Array></mxGeometry></mxCell>
+        <mxCell id="eSWadmDC" edge="1" source="sw_adm" target="dc" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="266" y="-112" /><mxPoint x="266" y="-231" /><mxPoint x="469" y="-231" /></Array></mxGeometry></mxCell>
+        <!-- AV labels -->
+        <mxCell id="av1" value="Kaspersky AV" style="text;html=1;strokeColor=#d80000;fillColor=#FFE6E6;align=center;verticalAlign=middle;rounded=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="-410" y="253" width="100" height="18" as="geometry" /></mxCell>
+        <mxCell id="av2" value="Kaspersky AV" style="text;html=1;strokeColor=#d80000;fillColor=#FFE6E6;align=center;verticalAlign=middle;rounded=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="-233" y="253" width="100" height="18" as="geometry" /></mxCell>
+        <mxCell id="av3" value="Kaspersky AV" style="text;html=1;strokeColor=#d80000;fillColor=#FFE6E6;align=center;verticalAlign=middle;rounded=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="41" y="253" width="100" height="18" as="geometry" /></mxCell>
+        <mxCell id="av4" value="ClamAV" style="text;html=1;strokeColor=#d80000;fillColor=#FFE6E6;align=center;verticalAlign=middle;rounded=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="339" y="253" width="100" height="18" as="geometry" /></mxCell>
+        <mxCell id="av5" value="ClamAV" style="text;html=1;strokeColor=#d80000;fillColor=#FFE6E6;align=center;verticalAlign=middle;rounded=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="538" y="253" width="100" height="18" as="geometry" /></mxCell>
+        <mxCell id="av6" value="Kaspersky AV" style="text;html=1;strokeColor=#d80000;fillColor=#FFE6E6;align=center;verticalAlign=middle;rounded=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="520" y="-215" width="100" height="18" as="geometry" /></mxCell>
+        <mxCell id="av7" value="Kaspersky AV" style="text;html=1;strokeColor=#d80000;fillColor=#FFE6E6;align=center;verticalAlign=middle;rounded=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="251" y="-360" width="100" height="18" as="geometry" /></mxCell>
+        <mxCell id="av8" value="ClamAV" style="text;html=1;strokeColor=#d80000;fillColor=#FFE6E6;align=center;verticalAlign=middle;rounded=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="587" y="-360" width="100" height="18" as="geometry" /></mxCell>
+        <!-- Legend -->
+        <mxCell id="legend" value="СЗИ: Cisco ASA-Firewall | Kaspersky/ClamAV-Antivirus | OpenVPN-VPN | Snort-IDS/IPS" style="text;html=1;strokeColor=#333;fillColor=#FFFFCC;align=left;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="-421" y="-535" width="320" height="35" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
